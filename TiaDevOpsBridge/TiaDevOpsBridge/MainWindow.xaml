@@ -1,111 +1,87 @@
-<Window x:Class="TiaDevOpsBridge.MainWindow"
+﻿<Window x:Class="TiaDevOpsBridge.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="TIA DevOps Bridge - Enterprise Suite" Height="650" Width="850"
-        Background="#0f172a" Foreground="#f8fafc" FontSize="13">
-    <Grid>
+        Title="TIA DevOps - VCI Companion" Height="750" Width="850"
+        Background="#0f172a" Foreground="#f8fafc" FontSize="13" WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded">
+    <Grid Margin="25">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/> 
-            <RowDefinition Height="*"/>    
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Top Navigation Bar -->
-        <Border Grid.Row="0" Background="#1e293b" Padding="20,10" BorderBrush="#334155" BorderThickness="0,0,0,1">
+        <StackPanel Grid.Row="0" Margin="0,0,0,25">
+            <TextBlock Text="VCI DEVOPS COMPANION" FontSize="24" FontWeight="Bold" Foreground="#38bdf8" Padding="1.5"/>
+            <TextBlock Text="Gestione Cloud e Normalizzazione XML per Siemens VCI" FontSize="12" Foreground="#94a3b8" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="#1e293b" Padding="20" CornerRadius="8" Margin="0,0,0,20">
             <Grid>
-                <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
-                    <TextBlock Text="TIA DEVOPS BRIDGE" FontSize="20" FontWeight="Bold" Foreground="#38bdf8"/>
-                    <TextBlock Text="Industrial Version Control Automation" FontSize="11" Foreground="#94a3b8"/>
-                </StackPanel>
-                
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <Button x:Name="BtnNavDevOps" Content="Dashboard" Background="#38bdf8" Foreground="#0f172a" FontWeight="Bold" Padding="15,8" Margin="0,0,10,0" BorderThickness="0" Cursor="Hand" Click="Nav_Click"/>
-                    <Button x:Name="BtnNavSettings" Content="Settings" Background="#475569" Foreground="White" FontWeight="Bold" Padding="15,8" BorderThickness="0" Cursor="Hand" Click="Nav_Click"/>
-                </StackPanel>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Remote Git URL:" VerticalAlignment="Center" Foreground="#cbd5e1" Margin="0,8"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="TxtRemoteUrl" Background="#0f172a" Foreground="#ffffff" BorderBrush="#475569" Padding="8" Margin="0,8"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Local VCI Workspace:" VerticalAlignment="Center" Foreground="#cbd5e1" Margin="0,8"/>
+                <Grid Grid.Row="1" Grid.Column="1" Margin="0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" x:Name="TxtLocalPath" Background="#0f172a" Foreground="#ffffff" BorderBrush="#475569" Padding="8"/>
+                    <Button Grid.Column="1" Content="📁" Background="#334155" Foreground="White" BorderThickness="0" Margin="5,0,0,0" Cursor="Hand" Click="BtnBrowse_Click"/>
+                </Grid>
+
+                <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="180"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="80"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" Text="Git Username:" VerticalAlignment="Center" Foreground="#cbd5e1"/>
+                    <TextBox Grid.Column="1" x:Name="TxtGitUser" Background="#0f172a" Foreground="#ffffff" BorderBrush="#475569" Padding="8" Margin="0,0,15,0"/>
+
+                    <TextBlock Grid.Column="2" Text="Git Token:" VerticalAlignment="Center" Foreground="#cbd5e1"/>
+                    <PasswordBox Grid.Column="3" x:Name="TxtGitToken" Background="#0f172a" Foreground="#ffffff" BorderBrush="#475569" Padding="8"/>
+                </Grid>
             </Grid>
         </Border>
 
-        <!-- MAIN CONTENT -->
-        <Grid Grid.Row="1" Margin="20">
-            
-            <!-- TAB 1: DEVOPS DASHBOARD -->
-            <Grid x:Name="ViewDevOps" Visibility="Visible">
+        <Border Grid.Row="2" Background="#1e293b" Padding="20" CornerRadius="8" Margin="0,0,0,20">
+            <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
 
-                <Border Grid.Row="0" Background="#1e293b" Padding="15" CornerRadius="6" Margin="0,0,0,15">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="150"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
+                <Button Grid.Row="0" Grid.Column="0" Grid.RowSpan="3" x:Name="BtnPull" Content="⬇️ PULL FROM CLOUD" Background="#0284c7" Foreground="White" FontWeight="Bold" FontSize="14" Padding="15" BorderThickness="0" Cursor="Hand" Click="BtnPull_Click"/>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Local Repository:" VerticalAlignment="Center" Foreground="#cbd5e1"/>
-                        <TextBox Grid.Row="0" Grid.Column="1" x:Name="TxtRepoPath" Background="#0f172a" Foreground="#ffffff" BorderBrush="#475569" Padding="6" Margin="0,0,10,5"/>
-                        <Button Grid.Row="0" Grid.Column="2" Content="Browse..." Background="#475569" Foreground="White" Padding="15,5" Margin="0,0,0,5" Cursor="Hand" Click="BtnBrowse_Click"/>
-
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Commit Message:" VerticalAlignment="Center" Foreground="#cbd5e1" Margin="0,5,0,0"/>
-                        <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" x:Name="TxtCommitMessage" Background="#0f172a" Foreground="#ffffff" BorderBrush="#475569" Padding="6" Margin="0,5,0,0" Text="Update PLC logic"/>
-                    </Grid>
-                </Border>
-
-                <TextBox Grid.Row="1" x:Name="TxtConsoleLog" Background="#020617" Foreground="#34d399" FontFamily="Consolas" FontSize="12" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Padding="10" BorderBrush="#334155"/>
-
-				<Grid Grid.Row="2" Margin="0,15,0,0">
-					<Grid.ColumnDefinitions>
-						<ColumnDefinition Width="*"/>
-						<ColumnDefinition Width="*"/>
-						<ColumnDefinition Width="*"/>
-						<ColumnDefinition Width="*"/>
-					</Grid.ColumnDefinitions>
-
-					<Button Grid.Column="0" x:Name="BtnCompare" Content="ANALYZE DIFFS" Background="#8b5cf6" Foreground="White" FontWeight="Bold" Padding="12" Margin="0,0,5,0" BorderThickness="0" Cursor="Hand" Click="BtnCompare_Click"/>
-					<Button Grid.Column="1" x:Name="BtnPull" Content="PULL" Background="#475569" Foreground="White" FontWeight="Bold" Padding="12" Margin="5,0,5,0" BorderThickness="0" Cursor="Hand" Click="BtnPull_Click"/>
-					<Button Grid.Column="2" x:Name="BtnSync" Content="LOCAL SYNC" Background="#0284c7" Foreground="White" FontWeight="Bold" Padding="12" Margin="5,0,5,0" BorderThickness="0" Cursor="Hand" Click="BtnSync_Click"/>
-					<Button Grid.Column="3" x:Name="BtnPush" Content="PUSH" Background="#10b981" Foreground="White" FontWeight="Bold" Padding="12" Margin="5,0,0,0" BorderThickness="0" Cursor="Hand" Click="BtnPush_Click"/>
-				</Grid>
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="Descrizione delle modifiche (Commit Message):" Foreground="#f8fafc" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox Grid.Row="1" Grid.Column="2" x:Name="TxtCommitMsg" Background="#0f172a" Foreground="#ffffff" BorderBrush="#38bdf8" BorderThickness="1" Padding="10" Margin="0,0,0,15" Text="Aggiornamento logica PLC" FontSize="14"/>
+                <Button Grid.Row="2" Grid.Column="2" x:Name="BtnPush" Content="⬆️ NORMALIZE &amp; PUSH" Background="#10b981" Foreground="White" FontWeight="Bold" FontSize="14" Padding="15" BorderThickness="0" Cursor="Hand" Click="BtnPush_Click"/>
             </Grid>
+        </Border>
 
-            <!-- TAB 2: SETTINGS -->
-            <Grid x:Name="ViewSettings" Visibility="Collapsed">
-                <Border Background="#1e293b" Padding="20" CornerRadius="6" VerticalAlignment="Top">
-                    <StackPanel>
-                        <TextBlock Text="Developer Configuration" FontSize="16" FontWeight="Bold" Foreground="#38bdf8" Margin="0,0,0,15"/>
-
-                        <TextBlock Text="Full Name:" Foreground="#cbd5e1" Margin="0,0,0,5"/>
-                        <TextBox x:Name="TxtAuthName" Background="#0f172a" Foreground="#ffffff" BorderBrush="#475569" Padding="8" Margin="0,0,0,15"/>
-
-                        <TextBlock Text="Git Email Address:" Foreground="#cbd5e1" Margin="0,0,0,5"/>
-                        <TextBox x:Name="TxtAuthEmail" Background="#0f172a" Foreground="#ffffff" BorderBrush="#475569" Padding="8" Margin="0,0,0,15"/>
-
-                        <TextBlock Text="Cloud Repository URL (es. https://github.com/tuo/repo.git):" Foreground="#cbd5e1" Margin="0,0,0,5"/>
-                        <TextBox x:Name="TxtRemoteUrl" Background="#0f172a" Foreground="#ffffff" BorderBrush="#475569" Padding="8" Margin="0,0,0,15"/>
-
-                        <TextBlock Text="Personal Access Token (Cloud Token):" Foreground="#cbd5e1" Margin="0,0,0,5"/>
-                        <PasswordBox x:Name="TxtGitToken" Background="#0f172a" Foreground="#ffffff" BorderBrush="#f59e0b" Padding="8" Margin="0,0,0,25"/>
-
-                        <TextBlock Text="TIA Portal Project Path (.ap14, .ap19, etc):" Foreground="#cbd5e1" Margin="0,0,0,5"/>
-                        <Grid Margin="0,0,0,25">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBox Grid.Column="0" x:Name="TxtTiaProject" Background="#0f172a" Foreground="#ffffff" BorderBrush="#475569" Padding="8" Margin="0,0,10,0"/>
-                            <Button Grid.Column="1" Content="Browse..." Background="#475569" Foreground="White" Padding="15,0" Cursor="Hand" Click="BtnBrowseTia_Click"/>
-                        </Grid>
-
-                        <Button Content="SAVE CONFIGURATION" Background="#10b981" Foreground="White" FontWeight="Bold" Padding="15" BorderThickness="0" Cursor="Hand" Click="BtnSaveSettings_Click"/>
-                    </StackPanel>
-                </Border>
-            </Grid>
-            
-        </Grid>
+        <Border Grid.Row="3" Background="#020617" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="1">
+            <TextBox x:Name="TxtConsole" Background="Transparent" Foreground="#34d399" FontFamily="Consolas" FontSize="13" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Padding="15" BorderThickness="0"/>
+        </Border>
     </Grid>
 </Window>

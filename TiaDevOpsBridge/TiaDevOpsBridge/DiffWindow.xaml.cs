@@ -24,7 +24,7 @@ namespace TiaDevOpsBridge
                 if (selected.Status == "Deleted") return;
 
                 var mainWindow = (MainWindow)this.Owner;
-                string repoPath = mainWindow.TxtRepoPath.Text.Trim();
+                string repoPath = ((MainWindow)this.Owner).TxtLocalPath.Text;
                 string remoteUrl = mainWindow.TxtRemoteUrl.Text.Trim();
 
                 // Accessing the specific cloud patch routine with all environment references
